@@ -202,9 +202,14 @@ end
 ;;; ----------------------------------------------------------------------------
 
 to create-initial-population
-  ;; Seed adult females on random breeding-site patches
+  ;; Seed overwintering eggs and adult females on breeding-site patches
   ;; TODO: Adjust initial conditions to match study population
   let sites patches with [ is-breeding-site? ]
+  repeat 1000 [
+    ask one-of sites [
+      sprout-eggs 1 [ initialize-egg ]
+    ]
+  ]
   ask n-of 20 sites [
     sprout-adults 1 [
       set sex           "female"
@@ -221,6 +226,21 @@ to create-initial-population
       set size 1.5
     ]
   ]
+end
+
+
+;;; ----------------------------------------------------------------------------
+
+to initialize-egg  ;; egg procedure; the egg is on its breeding-site patch
+  set age-days           0
+  set degree-days-accum  0
+  set in-diapause?       false  ;; updated daily in eggs-step
+  set cold-tolerance    -5.0
+  set hatching-threshold 100.0  ;; TODO: species-specific
+  set my-site            patch-here
+  set shape "dot"
+  set color  yellow
+  set size   0.5
 end
 
 
@@ -292,16 +312,17 @@ to eggs-step
     ;; Age
     set age-days age-days + 1
 
-    ;; Accumulate degree-days
-    let dd max list 0 (temp-mean - param-T-min)
-    set degree-days-accum degree-days-accum + dd
-
     ;; Diapause check
     if photoperiod < param-diapause-L or temp-mean < param-diapause-T [
       set in-diapause? true
     ]
     if photoperiod >= param-diapause-L and temp-mean >= param-diapause-T [
       set in-diapause? false
+    ]
+
+    ;; Accumulate degree-days (development stops during diapause)
+    if not in-diapause? [
+      set degree-days-accum degree-days-accum + max list 0 (temp-mean - param-T-min)
     ]
 
     ;; Survival
@@ -311,8 +332,7 @@ to eggs-step
 
     ;; Hatching
     if not in-diapause? [
-      ;; TODO: replace degree-day threshold with species-specific value
-      if degree-days-accum >= 100 [
+      if degree-days-accum >= hatching-threshold [
         hatch-to-larva
       ]
     ]
@@ -453,14 +473,12 @@ to adults-step
               [ param-surv-adult-m * s-mod ]
     if random-float 1 > surv [ die ]
 
-    ;; Mating (males)
-    if sex = "male" and not mated? [ adult-mate ]
-
     ;; Female-specific behaviour
     if sex = "female" [
+      if not mated? [ adult-mate ]
       if not bloodfed? [ adult-seek-host ]
       if bloodfed? and not gravid? [ adult-develop-eggs ]
-      if gravid? [ adult-oviposit ]
+      if gravid? and mated? [ adult-oviposit ]  ;; unmated females lay no eggs
     ]
   ]
 end
@@ -474,15 +492,15 @@ to adult-disperse  ;; adult procedure
   let angle random 360
   let dist  random-float flight-range
   set heading angle
+  ;; Turn back if the flight would cross the edge of a non-wrapping world
+  if not can-move? dist [ set heading (heading + 180) ]
   fd dist
-  ;; Constrain to world bounds
-  if not can-move? 0 [ set heading (heading + 180) ]
 end
 
 
 ;;; ----------------------------------------------------------------------------
 
-to adult-mate  ;; adult procedure (female seeking male)
+to adult-mate  ;; female procedure: mates if a male is within 2 patches
   ;; TODO: Implement mating encounter probability
   if any? adults with [ sex = "male" ] in-radius 2 [
     set mated? true
@@ -524,17 +542,7 @@ to adult-oviposit  ;; female procedure
     ;; Lay eggs
     let n-eggs round (random-normal fecundity (fecundity * 0.1))
     set n-eggs max list 0 n-eggs
-    hatch-eggs n-eggs [
-      set age-days           0
-      set degree-days-accum  0
-      set in-diapause?       false
-      set cold-tolerance    -5.0
-      set hatching-threshold 100.0  ;; TODO: species-specific
-      set my-site            site
-      set shape "dot"
-      set color  yellow
-      set size   0.5
-    ]
+    hatch-eggs n-eggs [ initialize-egg ]
     ;; Reset female state
     set gravid?    false
     set bloodfed?  false
@@ -559,6 +567,8 @@ end
 ;; Quadratic thermal performance curve returning a modifier in [0,1]
 to-report survival-modifier [ temp ]
   if temp <= param-T-min or temp >= param-T-max [ report 0.0 ]
+  ;; TODO: placeholder. It multiplies DAILY survival, so few eggs or larvae survive
+  ;; just above param-T-min and the population can die out in spring. Replace with data.
   let modifier (temp - param-T-min) * (param-T-max - temp) /
           ((param-T-opt - param-T-min) * (param-T-max - param-T-opt))
   report max list 0 modifier
