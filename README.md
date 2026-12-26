@@ -34,12 +34,22 @@ aedes-uml-framework/
 │   ├── generate_r_matrix.R        # R stage-structured matrix model skeleton
 │   └── generate_netlogo.nls       # NetLogo individual-based model skeleton
 │
+├── model/                     # Numerical experiment: 18 implementations of one specification
+│   ├── aedes_variants.py          # Model variants (Python, NumPy)
+│   ├── run_experiments.py         # Runs all experiments, writes results/
+│   ├── test_model.py              # Checks of the model code
+│   ├── make_figures.py            # Figure of the experiment
+│   ├── make_supplement.py         # Builds S6 from results/
+│   └── results/                   # Simulation output (CSV, JSON)
+│
 ├── supplementary/             # Supplementary materials
 │   ├── S1_questionnaire.md        # Expert evaluation questionnaire
 │   ├── S2_uml_lite_guide.md       # UML-lite quick-start guide
 │   ├── S3_model_reconstruction.md # Reconstruction of a published matrix model
 │   ├── S4_terminology_mapping.md  # Ecological terminology mapping table
-│   └── S5_ci_cd_example.md        # Tier 3 CI/CD demonstration
+│   ├── S5_ci_cd_example.md        # Tier 3 CI/CD demonstration
+│   ├── S6_numerical_experiment.pdf # Model description and results of the experiment
+│   └── S6_model_code.zip          # Copy of model/ as submitted with S6
 │
 ├── .github/workflows/         # Consistency check and rendering on every push
 │
@@ -50,6 +60,20 @@ aedes-uml-framework/
     ├── render_supplementary.sh    # Render supplementary files to PDF
     ├── render_figures.sh          # Render all PlantUML diagrams
     └── render_figures_path.sh     # Render with custom PlantUML path
+```
+
+---
+
+## Numerical experiment
+
+`model/` contains 18 implementations of the larval part of the specification that share all parameters and differ only in choices the diagrams leave open: the form of density dependence, the order of processes within a day, and the variation in stage duration. Parameters are from Tran et al. (2013, doi:10.3390/ijerph10051698) for *Ae. albopictus*; the mortality of dormant eggs is an assumption. The percentages compare model structures and are not forecasts. See `supplementary/S6_numerical_experiment.pdf`.
+
+```bash
+pip install numpy matplotlib
+python3 model/test_model.py        # a few seconds
+python3 model/run_experiments.py   # about 3 minutes on 16 cores
+python3 model/make_figures.py
+python3 model/make_supplement.py   # needs pdflatex
 ```
 
 ---
@@ -160,6 +184,7 @@ Coverage of the class diagram is partial; run `python3 scripts/count_skeletons.p
 | `S3_model_reconstruction.md` | Reconstruction of the *Ae. vexans* model of Lončarić and Hackenberger (2013): explicit statements, open questions, and differences from the reference diagrams |
 | `S4_terminology_mapping.md` | Mapping between ecological terminology and UML element types |
 | `S5_ci_cd_example.md` | GitHub Actions workflow for the consistency check and diagram rendering |
+| `S6_numerical_experiment.pdf` | Model, parameters and results for 18 implementations of one specification; code in `S6_model_code.zip` and `model/` |
 
 ---
 

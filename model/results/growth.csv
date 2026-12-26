@@ -1,0 +1,7 @@
+form,order,k,ctrl,growth,muL_recalibrated
+exponential,diagram,1,end,29.584247725945907,0.13521846576868182
+exponential,diagram,4,end,7.269657838561533,0.08
+exponential,synchronous,1,end,14.711818299278653,0.10146644628021434
+exponential,synchronous,4,end,4.114580321573634,0.06838222989602868
+exponential,mortality,1,end,17.561214399267268,0.10618683423230256
+exponential,mortality,4,end,4.602606243916673,0.0709317590466121

@@ -1,0 +1,987 @@
+{
+ "shared|larvicide|0.25|long_term": {
+  "min": 4.001951190499242,
+  "median": 12.949660647554484,
+  "max": 41.03382235652594,
+  "n_below_30": 14,
+  "anova": {
+   "form": 0.22528932367579707,
+   "order": 0.06328556043901909,
+   "k": 0.6107848173486827,
+   "form x order": 0.010748265410651039,
+   "form x k": 0.06998268339866481,
+   "order x k": 0.016960095083603702,
+   "form x order x k": 0.0029492546435815692
+  }
+ },
+ "shared|larvicide|0.25|first_season": {
+  "min": 3.4626907222046532,
+  "median": 10.258071228030863,
+  "max": 23.913667090027012,
+  "n_below_30": 18,
+  "anova": {
+   "form": 0.17721909168526215,
+   "order": 0.05492506378856467,
+   "k": 0.7297656371797406,
+   "form x order": 0.003214665519737007,
+   "form x k": 0.0304427678355299,
+   "order x k": 0.004406482095361233,
+   "form x order x k": 2.629189580348178e-05
+  }
+ },
+ "shared|larvicide|0.5|long_term": {
+  "min": 9.008800749541134,
+  "median": 28.936514737034873,
+  "max": 89.47358670477587,
+  "n_below_30": 10,
+  "anova": {
+   "form": 0.14641662316819232,
+   "order": 0.09639519005021961,
+   "k": 0.6883704978059096,
+   "form x order": 0.0025210933564880824,
+   "form x k": 0.03657419828798951,
+   "order x k": 0.029171615094902528,
+   "form x order x k": 0.0005507822362983052
+  }
+ },
+ "shared|larvicide|0.5|first_season": {
+  "min": 7.667557248450773,
+  "median": 22.364156248683763,
+  "max": 46.85041300943848,
+  "n_below_30": 11,
+  "anova": {
+   "form": 0.12015204899102079,
+   "order": 0.06857296816191082,
+   "k": 0.7948749393525445,
+   "form x order": 0.0005337738680754492,
+   "form x k": 0.011405377628889143,
+   "order x k": 0.0035484608423268682,
+   "form x order x k": 0.0009124311552321393
+  }
+ },
+ "shared|larvicide|0.8|long_term": {
+  "min": 16.265596651394354,
+  "median": 62.76476783723349,
+  "max": 99.99999996914289,
+  "n_below_30": 4,
+  "anova": {
+   "form": 0.02908379729912367,
+   "order": 0.0292405589543839,
+   "k": 0.9163295264079644,
+   "form x order": 0.003104312082677829,
+   "form x k": 0.004728322885505491,
+   "order x k": 0.008535228531770073,
+   "form x order x k": 0.008978253838575033
+  }
+ },
+ "shared|larvicide|0.8|first_season": {
+  "min": 13.411538011368762,
+  "median": 39.91114670997218,
+  "max": 70.18164100566726,
+  "n_below_30": 7,
+  "anova": {
+   "form": 0.05672131640819656,
+   "order": 0.07739531640203375,
+   "k": 0.8614521182570344,
+   "form x order": 0.00013919914040709375,
+   "form x k": 7.307109292940882e-05,
+   "order x k": 0.0012910501886402232,
+   "form x order x k": 0.0029279285107591674
+  }
+ },
+ "shared|adulticide|0.25|long_term": {
+  "min": 27.10296960334396,
+  "median": 55.79087242887272,
+  "max": 79.65770953683433,
+  "n_below_30": 3,
+  "anova": {
+   "form": 0.731406262996655,
+   "order": 0.020484795902796206,
+   "k": 0.10865635357764708,
+   "form x order": 0.007457248636356036,
+   "form x k": 0.039471368356661214,
+   "order x k": 0.09245327927762766,
+   "form x order x k": 7.06912522570806e-05
+  }
+ },
+ "shared|adulticide|0.25|first_season": {
+  "min": 21.577395957309655,
+  "median": 37.94164947231151,
+  "max": 43.9256383067981,
+  "n_below_30": 6,
+  "anova": {
+   "form": 0.9049182644546099,
+   "order": 0.0028804765727872164,
+   "k": 8.458041369498401e-05,
+   "form x order": 0.0007270951642965671,
+   "form x k": 0.0010674218843410195,
+   "order x k": 0.08730239524110225,
+   "form x order x k": 0.0030197662691684238
+  }
+ },
+ "shared|adulticide|0.5|long_term": {
+  "min": 75.27418942720072,
+  "median": 99.80652983868617,
+  "max": 99.99999999995623,
+  "n_below_30": 0,
+  "anova": {
+   "form": 0.17457996212601526,
+   "order": 0.14464483855628202,
+   "k": 0.25951830397273346,
+   "form x order": 0.05101635296327495,
+   "form x k": 0.17457980396559483,
+   "order x k": 0.14464449175185,
+   "form x order x k": 0.05101624666424992
+  }
+ },
+ "shared|adulticide|0.5|first_season": {
+  "min": 49.797296049169006,
+  "median": 68.33636602439502,
+  "max": 73.29743728970254,
+  "n_below_30": 0,
+  "anova": {
+   "form": 0.6726907337565636,
+   "order": 0.003414995622541798,
+   "k": 0.1551060693280411,
+   "form x order": 0.004357771624495078,
+   "form x k": 0.07621311317608995,
+   "order x k": 0.07723951351009838,
+   "form x order x k": 0.010977802982167965
+  }
+ },
+ "shared|source_reduction|0.3|long_term": {
+  "min": 29.99999999999976,
+  "median": 30.00000000000003,
+  "max": 30.000000000000217,
+  "n_below_30": 6,
+  "anova": null
+ },
+ "shared|control_position_max_abs_difference": 7.825570758234193,
+ "shared|dose_for_99pct_long_term": [
+  {
+   "form": "compensatory",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "compensatory",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.85
+  },
+  {
+   "form": "compensatory",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "compensatory",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.6
+  },
+  {
+   "form": "compensatory",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "compensatory",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.7
+  },
+  {
+   "form": "exponential",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "exponential",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.85
+  },
+  {
+   "form": "exponential",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "exponential",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.6
+  },
+  {
+   "form": "exponential",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "exponential",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.7
+  },
+  {
+   "form": "overcompensatory",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "overcompensatory",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.9
+  },
+  {
+   "form": "overcompensatory",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "overcompensatory",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.6
+  },
+  {
+   "form": "overcompensatory",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "overcompensatory",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.75
+  }
+ ],
+ "recalibrated|larvicide|0.25|long_term": {
+  "min": 5.537616520417998,
+  "median": 12.824500273966017,
+  "max": 29.454536905334617,
+  "n_below_30": 18,
+  "anova": {
+   "form": 0.4517393049468105,
+   "order": 0.03291772633589235,
+   "k": 0.45612407556799994,
+   "form x order": 0.006985704837711356,
+   "form x k": 0.049836299515614225,
+   "order x k": 0.0020541608145521616,
+   "form x order x k": 0.00034272798141914265
+  }
+ },
+ "recalibrated|larvicide|0.25|first_season": {
+  "min": 4.734164408010855,
+  "median": 10.772360743044635,
+  "max": 20.392998772639526,
+  "n_below_30": 18,
+  "anova": {
+   "form": 0.2973755273066322,
+   "order": 0.03925940796203611,
+   "k": 0.6112503341945207,
+   "form x order": 0.005312940456982749,
+   "form x k": 0.04277381141968275,
+   "order x k": 0.0036836428718962752,
+   "form x order x k": 0.00034433578824892563
+  }
+ },
+ "recalibrated|larvicide|0.5|long_term": {
+  "min": 12.486849568793657,
+  "median": 30.692519985016364,
+  "max": 64.76989819425114,
+  "n_below_30": 9,
+  "anova": {
+   "form": 0.3780358959916019,
+   "order": 0.05132112054377964,
+   "k": 0.5234427628070724,
+   "form x order": 0.005302109031467434,
+   "form x k": 0.04076151194046013,
+   "order x k": 0.0008103356237792569,
+   "form x order x k": 0.00032626406183932456
+  }
+ },
+ "recalibrated|larvicide|0.5|first_season": {
+  "min": 10.447108766466773,
+  "median": 23.63420969006546,
+  "max": 41.47888898460571,
+  "n_below_30": 12,
+  "anova": {
+   "form": 0.22101191798624323,
+   "order": 0.05674973405944378,
+   "k": 0.6902627628034171,
+   "form x order": 0.002782796082412818,
+   "form x k": 0.025464274641970153,
+   "order x k": 0.0032625329673966795,
+   "form x order x k": 0.0004659814591153722
+  }
+ },
+ "recalibrated|larvicide|0.8|long_term": {
+  "min": 23.43598273151759,
+  "median": 70.16937959423214,
+  "max": 99.9953451689893,
+  "n_below_30": 2,
+  "anova": {
+   "form": 0.10091641411206823,
+   "order": 0.060237356271695255,
+   "k": 0.8113369469628342,
+   "form x order": 0.003058698864177216,
+   "form x k": 0.004846307239978978,
+   "order x k": 0.004260589841946615,
+   "form x order x k": 0.015343686707299789
+  }
+ },
+ "recalibrated|larvicide|0.8|first_season": {
+  "min": 18.674658674349676,
+  "median": 41.750460365186804,
+  "max": 65.23514311997631,
+  "n_below_30": 7,
+  "anova": {
+   "form": 0.1127468600037424,
+   "order": 0.07926592810958108,
+   "k": 0.7988248785269297,
+   "form x order": 0.00044429019216702303,
+   "form x k": 0.0036754341884834493,
+   "order x k": 0.0037784448723609996,
+   "form x order x k": 0.001264164106734902
+  }
+ },
+ "recalibrated|adulticide|0.25|long_term": {
+  "min": 23.473524016502378,
+  "median": 58.502063394992334,
+  "max": 79.3470396911814,
+  "n_below_30": 3,
+  "anova": {
+   "form": 0.7067630752808717,
+   "order": 0.03303764531717456,
+   "k": 0.2399860439252854,
+   "form x order": 0.002311182705336163,
+   "form x k": 0.005107586720440123,
+   "order x k": 0.011095586100472553,
+   "form x order x k": 0.0016988799504198118
+  }
+ },
+ "recalibrated|adulticide|0.25|first_season": {
+  "min": 19.18030834471176,
+  "median": 36.9497717735143,
+  "max": 48.392694182534015,
+  "n_below_30": 5,
+  "anova": {
+   "form": 0.6833950375876268,
+   "order": 0.04293021116272769,
+   "k": 0.2519280637181087,
+   "form x order": 0.0015297969844003017,
+   "form x k": 0.00648498737729193,
+   "order x k": 0.013036086256805938,
+   "form x order x k": 0.0006958169130385228
+  }
+ },
+ "recalibrated|adulticide|0.5|long_term": {
+  "min": 99.99987177913593,
+  "median": 99.99999865285,
+  "max": 99.99999999950842,
+  "n_below_30": 0,
+  "anova": {
+   "form": 0.08052509456166998,
+   "order": 0.22627754604948294,
+   "k": 0.19894802111723892,
+   "form x order": 0.09476614189416237,
+   "form x k": 0.08021608352764677,
+   "order x k": 0.22493335980968626,
+   "form x order x k": 0.09433375280705941
+  }
+ },
+ "recalibrated|adulticide|0.5|first_season": {
+  "min": 53.60657562238045,
+  "median": 68.80555268091157,
+  "max": 77.11613793684865,
+  "n_below_30": 0,
+  "anova": {
+   "form": 0.6799959384204584,
+   "order": 0.04971271279613554,
+   "k": 0.25516474481334706,
+   "form x order": 0.001439640737377753,
+   "form x k": 0.008759440944017273,
+   "order x k": 0.004922938469647435,
+   "form x order x k": 4.583819016899012e-06
+  }
+ },
+ "recalibrated|source_reduction|0.3|long_term": {
+  "min": 29.9999999999925,
+  "median": 29.999999999999986,
+  "max": 30.000000000000192,
+  "n_below_30": 10,
+  "anova": null
+ },
+ "recalibrated|control_position_max_abs_difference": 8.574165736541701,
+ "recalibrated|dose_for_99pct_long_term": [
+  {
+   "form": "compensatory",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "compensatory",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.85
+  },
+  {
+   "form": "compensatory",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "compensatory",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.75
+  },
+  {
+   "form": "compensatory",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "compensatory",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.85
+  },
+  {
+   "form": "exponential",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "exponential",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.85
+  },
+  {
+   "form": "exponential",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "exponential",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.75
+  },
+  {
+   "form": "exponential",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "exponential",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.85
+  },
+  {
+   "form": "overcompensatory",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "overcompensatory",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.9
+  },
+  {
+   "form": "overcompensatory",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "overcompensatory",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.8
+  },
+  {
+   "form": "overcompensatory",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "dose": null
+  },
+  {
+   "form": "overcompensatory",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "dose": 0.9
+  }
+ ],
+ "uncertainty|long_term": {
+  "structural_share": 0.7182467025874971,
+  "parametric_share": 0.28175329741250293,
+  "within_sd": [
+   5.0913600671693455,
+   18.6868792555329,
+   10.4943916042284,
+   16.1793887294153,
+   7.572150502527704,
+   19.74916329090523,
+   5.167249781221562,
+   19.24987171880152,
+   10.697411299326152,
+   16.67950613056264,
+   7.615065622883967,
+   20.267490200030124,
+   3.006176411088827,
+   22.26321619894348,
+   5.807518178179767,
+   29.80761549179316,
+   3.6766030110851142,
+   29.8298394577079
+  ],
+  "sd_of_variant_means": 26.027339804724104,
+  "range_of_variant_means": [
+   10.004221914458311,
+   84.83432347345483
+  ],
+  "within_90": [
+   [
+    13.11972772151507,
+    29.643963542720282
+   ],
+   [
+    38.53204246021748,
+    99.50624106905529
+   ],
+   [
+    19.755865796936156,
+    52.69604062850963
+   ],
+   [
+    52.152093133196395,
+    99.9999997191043
+   ],
+   [
+    12.525745990557178,
+    36.15681926815562
+   ],
+   [
+    43.153886960909944,
+    99.99992673059668
+   ],
+   [
+    11.315265014212857,
+    28.11169486074694
+   ],
+   [
+    36.84051342345696,
+    99.59855092130341
+   ],
+   [
+    17.931921401340276,
+    51.37410745922641
+   ],
+   [
+    50.760535371671764,
+    99.99999987969532
+   ],
+   [
+    11.237320670554723,
+    34.93960035287253
+   ],
+   [
+    41.78393778539615,
+    99.99996106327214
+   ],
+   [
+    6.152084558861364,
+    16.055103153289753
+   ],
+   [
+    21.102078265979014,
+    98.35337661002906
+   ],
+   [
+    9.015698821707225,
+    27.15501487302249
+   ],
+   [
+    26.516164502863703,
+    99.999999831881
+   ],
+   [
+    5.75175972568381,
+    17.51906920737439
+   ],
+   [
+    22.782194713822953,
+    99.99993586970908
+   ]
+  ]
+ },
+ "step|1|long_term": {
+  "min": 9.008800749541134,
+  "max": 88.71105257496374,
+  "max_order_range": 33.19185474023938
+ },
+ "step|2|long_term": {
+  "min": 12.62896165196523,
+  "max": 90.6439113163175,
+  "max_order_range": 21.231237084747846
+ },
+ "step|4|long_term": {
+  "min": 15.016862952120825,
+  "max": 92.01278990694759,
+  "max_order_range": 15.639804714405727
+ },
+ "step|8|long_term": {
+  "min": 16.376782812318822,
+  "max": 92.77884765402288,
+  "max_order_range": 10.337385258087728
+ },
+ "step|16|long_term": {
+  "min": 17.101016358701916,
+  "max": 93.17794463556251,
+  "max_order_range": 6.140494839782839
+ },
+ "context|reference|long_term": [
+  9.008800749541134,
+  89.47358670477587
+ ],
+ "context|mean 14.5 C|long_term": [
+  16.294002660882313,
+  99.99999991994183
+ ],
+ "context|mean 16.5 C|long_term": [
+  5.503309762659092,
+  52.87529363552561
+ ],
+ "context|muED 0.005|long_term": [
+  5.816180031352003,
+  56.76195215795502
+ ],
+ "context|muED 0.015|long_term": [
+  14.510618077922233,
+  99.99999742652528
+ ],
+ "context|photoperiod 11.5 h|long_term": [
+  7.615267547195903,
+  93.45021479170845
+ ],
+ "context|photoperiod 12.5 h|long_term": [
+  6.407301490162853,
+  79.15268248811212
+ ],
+ "context|hatching dates of Tran et al.|long_term": [
+  7.877435260745525,
+  95.96519299683106
+ ],
+ "b_scan_min|long_term": [
+  1.3026499430962457,
+  6.0,
+  "mortality",
+  1,
+  0.1
+ ],
+ "uncertainty|first_season": {
+  "structural_share": 0.8628076961807242,
+  "parametric_share": 0.13719230381927594,
+  "within_sd": [
+   2.614833787243534,
+   5.08994342181682,
+   4.018047403347463,
+   6.12279662180996,
+   3.3955128482133743,
+   5.918344533226501,
+   2.7489277676270363,
+   5.343205713515855,
+   4.2382542922541155,
+   6.335198144709041,
+   3.529808972746319,
+   6.129389347227024,
+   2.0713970277202174,
+   6.286047586641199,
+   3.660833895861922,
+   9.863318372259187,
+   2.6699722292866963,
+   8.669665096737097
+  ],
+  "sd_of_variant_means": 13.400370449179093,
+  "range_of_variant_means": [
+   8.205125566102849,
+   47.70967859756694
+  ],
+  "within_90": [
+   [
+    10.11678107214499,
+    18.64520337698532
+   ],
+   [
+    30.058536480087454,
+    46.85916272811212
+   ],
+   [
+    15.931750773103444,
+    29.111160127898486
+   ],
+   [
+    37.51917100480037,
+    58.1917874173733
+   ],
+   [
+    10.28646425752768,
+    21.26714542806022
+   ],
+   [
+    32.15660145236528,
+    51.95297674958085
+   ],
+   [
+    9.077919707343693,
+    18.023489361838536
+   ],
+   [
+    29.051796625196047,
+    46.708241921412004
+   ],
+   [
+    14.79777477707895,
+    28.667604102700636
+   ],
+   [
+    36.795892986676236,
+    58.17445910833536
+   ],
+   [
+    9.449932919323476,
+    20.860890390484272
+   ],
+   [
+    31.42225541528449,
+    51.91386149100455
+   ],
+   [
+    5.431491060405241,
+    12.223963323881511
+   ],
+   [
+    17.708261540603672,
+    37.65114482398493
+   ],
+   [
+    7.7426271748654445,
+    20.123842059586842
+   ],
+   [
+    22.427234273498318,
+    54.80795808299815
+   ],
+   [
+    4.905770794483475,
+    13.849526299269527
+   ],
+   [
+    19.093805022624768,
+    47.04775086346471
+   ]
+  ]
+ },
+ "step|1|first_season": {
+  "min": 7.667557248450773,
+  "max": 46.85041300943848,
+  "max_order_range": 10.37718556648992
+ },
+ "step|2|first_season": {
+  "min": 10.417215598012042,
+  "max": 46.84035117082214,
+  "max_order_range": 6.120043738190976
+ },
+ "step|4|first_season": {
+  "min": 12.10646126420729,
+  "max": 46.91401217476109,
+  "max_order_range": 3.323789724916459
+ },
+ "step|8|first_season": {
+  "min": 13.052511642688458,
+  "max": 46.97761557867415,
+  "max_order_range": 1.7317811586523106
+ },
+ "step|16|first_season": {
+  "min": 13.554508445774093,
+  "max": 47.01667956857546,
+  "max_order_range": 0.8837679863113053
+ },
+ "context|reference|first_season": [
+  7.667557248450773,
+  46.85041300943848
+ ],
+ "context|mean 14.5 C|first_season": [
+  12.471864092375661,
+  59.0423755514895
+ ],
+ "context|mean 16.5 C|first_season": [
+  4.631429078389592,
+  37.241115574372465
+ ],
+ "context|muED 0.005|first_season": [
+  5.063445757293639,
+  38.80409943127431
+ ],
+ "context|muED 0.015|first_season": [
+  11.302741632880252,
+  57.75473445989092
+ ],
+ "context|photoperiod 11.5 h|first_season": [
+  7.310753912641832,
+  48.21381854047683
+ ],
+ "context|photoperiod 12.5 h|first_season": [
+  6.013545290023082,
+  43.1042698391373
+ ],
+ "context|hatching dates of Tran et al.|first_season": [
+  7.561908417505969,
+  48.91053482428348
+ ],
+ "b_scan_min|first_season": [
+  1.1084801266015853,
+  6.0,
+  "mortality",
+  1,
+  0.1
+ ],
+ "max_cv_constant": 1.3119175997210476e-05,
+ "max_between_year": 1.95080973597328e-08,
+ "peak_day": {
+  "shared": [
+   235,
+   236,
+   238,
+   240,
+   242,
+   250,
+   259,
+   260,
+   261,
+   262,
+   264,
+   268,
+   269
+  ],
+  "recalibrated": [
+   233,
+   235,
+   245,
+   257,
+   259,
+   260,
+   264,
+   265
+  ]
+ },
+ "growth": [
+  {
+   "form": "exponential",
+   "order": "diagram",
+   "k": 1,
+   "ctrl": "end",
+   "growth": 29.584247725945907,
+   "muL_recalibrated": 0.13521846576868182
+  },
+  {
+   "form": "exponential",
+   "order": "diagram",
+   "k": 4,
+   "ctrl": "end",
+   "growth": 7.269657838561533,
+   "muL_recalibrated": 0.08
+  },
+  {
+   "form": "exponential",
+   "order": "synchronous",
+   "k": 1,
+   "ctrl": "end",
+   "growth": 14.711818299278653,
+   "muL_recalibrated": 0.10146644628021434
+  },
+  {
+   "form": "exponential",
+   "order": "synchronous",
+   "k": 4,
+   "ctrl": "end",
+   "growth": 4.114580321573634,
+   "muL_recalibrated": 0.06838222989602868
+  },
+  {
+   "form": "exponential",
+   "order": "mortality",
+   "k": 1,
+   "ctrl": "end",
+   "growth": 17.561214399267268,
+   "muL_recalibrated": 0.10618683423230256
+  },
+  {
+   "form": "exponential",
+   "order": "mortality",
+   "k": 4,
+   "ctrl": "end",
+   "growth": 4.602606243916673,
+   "muL_recalibrated": 0.0709317590466121
+  }
+ ]
+}
