@@ -23,7 +23,7 @@ fork
   :Calculate degree-day accumulation;
 fork again
   :Update breeding site water volumes;
-  if (precipitation > floodThreshold?) then (yes)
+  if (dailyAmount > floodThreshold?) then (yes)
     :Apply flood mortality to aquatic stages;
   endif
   if (waterVolume < minVolume?) then (yes)
@@ -31,25 +31,20 @@ fork again
   endif
 end fork
 
-:=== Egg Dynamics ===;
+:=== Egg Dynamics;
 
-:Check diapause induction conditions;
-if (photoperiod < criticalPhotoperiod?) then (yes)
-  if (temp < diapauseInductionTemp?) then (yes)
-    :Induce diapause in susceptible eggs;
-  endif
+:Check diapause conditions;
+if (photoperiod < diapausePhotoperiodThreshold OR temp < diapauseTempThreshold?) then (yes)
+  :Induce or maintain diapause;
 else (no)
-  :Check diapause termination conditions;
-  if (chillingRequirementMet AND temp > breakingTemp?) then (yes)
-    :Terminate diapause;
-  endif
+  :Terminate diapause;
 endif
 
 :Calculate egg hatching;
 :Transfer hatching eggs to L1;
 :Apply egg mortality;
 
-:=== Larval Dynamics ===;
+:=== Larval Dynamics;
 
 :Calculate density in each breeding site;
 :Calculate density-dependent mortality modifier;
@@ -58,28 +53,28 @@ endif
 :Transfer mature L4 to pupal stage;
 :Apply larval mortality;
 note right
-  mortality = baseMortality *
-  tempModifier * densityModifier
+  mortalityRate adjusted for
+  temperature and larval density
 end note
 
-:=== Pupal Dynamics ===;
+:=== Pupal Dynamics;
 
 :Accumulate pupal degree-days;
-if (degreeDays >= pupalThreshold?) then (yes)
+if (accumulatedDegreeDays >= emergenceThreshold?) then (yes)
   :Calculate emergence;
   :Determine sex ratio;
   :Transfer to adult stage;
 endif
 :Apply pupal mortality;
 
-:=== Adult Dynamics ===;
+:=== Adult Dynamics;
 
 :Age all adults by one day;
 :Process teneral -> active transition;
 :Identify host-seeking females;
 :Calculate blood-feeding success;
 :Advance gonotrophic development;
-if (gravid females present?) then (yes)
+if (isGravid()?) then (yes)
   :Identify suitable oviposition sites;
   :Calculate eggs per female (fecundity);
   :Distribute eggs to breeding sites;
@@ -87,9 +82,9 @@ if (gravid females present?) then (yes)
 endif
 :Apply adult mortality;
 
-:=== Control Interventions ===;
+:=== Control Interventions;
 
-if (control scheduled for today?) then (yes)
+if (isActive(currentDate)?) then (yes)
   switch (control type?)
   case (Larvicide)
     :Apply larvicide to target sites;

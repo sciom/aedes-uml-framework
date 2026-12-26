@@ -1,0 +1,31 @@
+@startuml Loncaric2013_StateMachine
+' Reconstruction of the Ae. vexans model of Loncaric & Hackenberger (2013), doi:10.1016/j.tpb.2012.08.002
+title Reconstruction: life cycle of the Aedes vexans matrix model
+hide empty description
+
+state "Egg (20 day classes)" as Egg {
+  [*] --> Developing
+  Developing --> Dormant : [meanTemp < 8 °C\nOR photoperiod < 12 h]
+  Dormant --> Developing : [meanTemp >= 8 °C\nAND photoperiod >= 12 h]
+}
+state "Larva (26 day classes)" as Larva
+state "Pupa (5 day classes)" as Pupa
+state "Nulliparous female (8 day classes)" as N
+state "Gonotrophic cycles 1-5 (8 day classes each)" as GC
+
+[*] --> Egg : eggs laid, or older eggs\nadded by flooding
+Egg --> Larva : P(time in stage, meanTemp)
+Larva --> Pupa : P(time in stage, meanTemp)
+Pupa --> N : P(time in stage, meanTemp)
+N --> GC : P(time in stage, meanTemp)
+GC --> GC : next cycle
+Larva --> [*] : [Egg is dormant]
+Pupa --> [*] : [Egg is dormant]
+N --> [*] : [Egg is dormant]
+GC --> [*] : [Egg is dormant]
+
+note right of Larva
+  No instars. Individuals that do not move
+  to the next stage become one day older.
+end note
+@enduml

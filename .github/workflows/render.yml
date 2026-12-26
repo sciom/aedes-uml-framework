@@ -1,0 +1,35 @@
+name: Verify and render UML diagrams
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Consistency check across the four diagrams
+        run: python3 scripts/check_consistency.py
+
+      - name: Render diagrams (SVG)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          curl -sSfL -o plantuml.jar https://github.com/plantuml/plantuml/releases/download/v1.2024.3/plantuml-1.2024.3.jar
+          java -Djava.awt.headless=true -jar plantuml.jar -tsvg -o "$PWD/rendered" plantuml/*.puml plantuml/reconstruction/*.puml
+
+      - name: Python skeleton runs
+        run: |
+          pip install numpy scipy
+          python3 code_generators/generate_python_ode.py > aedes_ode_model.py
+          python3 aedes_ode_model.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uml-figures
+          path: rendered/

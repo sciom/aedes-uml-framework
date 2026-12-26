@@ -60,6 +60,7 @@ default_params <- list(
 
   # Photoperiod threshold for diapause (hours)
   L_diapause   = 12.0,   # TODO: critical photoperiod
+  T_diapause   = 8.0,    # TODO: diapause temperature threshold (degC)
 
   # Baseline development rates (1/day at T_opt)
   d_E          = 0.10,   # Egg
@@ -203,7 +204,7 @@ density_survival <- function(L_total, p) {
 #\' @param temp     Daily mean temperature (degC)
 #\' @param L_total  Total larval abundance (for density dependence)
 #\' @param p        Parameter list
-#\' @param diapause Logical; if TRUE suppress egg hatching
+#\' @param diapause Logical; if TRUE eggs stay in their stage and survive
 #\' @return         5x5 projection matrix (Lefkovitch)
 #\'
 #\' TODO: Extend to age-within-stage structure (age classes per stage)
@@ -233,7 +234,10 @@ build_matrix <- function(temp, L_total = 0, p = default_params,
   F_Af <- if (is.finite(gono)) p$fecundity / gono else 0.0
 
   # Diapause blocks egg development
-  if (diapause) d_E <- 0.0
+  if (diapause) {
+    d_E <- 0.0
+    s_E <- 1.0  # rule of Lončarić & Hackenberger (2013); TODO: diapause mortality
+  }
 
   # --- Lefkovitch matrix ---
   # A[i,j] = contribution of stage j to stage i in next step
@@ -290,10 +294,10 @@ simulate_aedes <- function(n0, n_days = 365, p = default_params,
     phot <- photoperiod(doy, p$latitude)
 
     # Diapause check
-    diap <- phot < p$L_diapause & temp < (p$T_min + 2)  # TODO: refine logic
+    diap <- phot < p$L_diapause || temp < p$T_diapause
 
     A <- build_matrix(temp, L_total = n["L"], p = p, diapause = diap)
-    n <- as.vector(A %*% n)
+    n <- setNames(as.vector(A %*% n), stages)
     n <- pmax(n, 0)  # prevent negative abundances
 
     results[t + 1, ] <- n

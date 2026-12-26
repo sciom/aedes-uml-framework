@@ -4,7 +4,7 @@ A reproducible, UML-based conceptual modeling framework for *Aedes* mosquito pop
 
 > **Associated manuscript:**  
 > "A Reproducible UML-Based Framework for Conceptual Modeling of *Aedes* Population Dynamics"  
-> Submitted to *Environmental Modelling and Software*
+> J. Pečar Ilić, D.K. Hackenberger, T. Djerdj, B.K. Hackenberger (manuscript in preparation)
 
 ---
 
@@ -24,6 +24,7 @@ aedes-uml-framework/
 │   ├── AedesActivityDiagram.puml
 │   ├── AedesSequenceDiagram.puml
 │   ├── SimplifiedOverview.puml
+│   ├── reconstruction/        # UML reconstruction of a published Ae. vexans matrix model
 │   └── figures/               # Rendered PNG/PDF/SVG outputs
 │
 ├── figures/                   # High-resolution PNG/PDF copies for manuscript
@@ -36,11 +37,17 @@ aedes-uml-framework/
 ├── supplementary/             # Supplementary materials
 │   ├── S1_questionnaire.md        # Expert evaluation questionnaire
 │   ├── S2_uml_lite_guide.md       # UML-lite quick-start guide
-│   ├── S3_assumption_analysis.md  # Quantitative assumption analysis results
+│   ├── S3_model_reconstruction.md # Reconstruction of a published matrix model
 │   ├── S4_terminology_mapping.md  # Ecological terminology mapping table
-│   └── S5_ci_cd_example.md        # Tier 3 CI/CD demonstration (GitHub Actions)
+│   └── S5_ci_cd_example.md        # Tier 3 CI/CD demonstration
+│
+├── .github/workflows/         # Consistency check and rendering on every push
 │
 └── scripts/                   # Utility scripts
+    ├── check_consistency.py       # Consistency check across the four diagrams
+    ├── count_skeletons.py         # Coverage of the class diagram in the skeletons
+    ├── skeleton_counts.csv        # Element-by-element result of the count
+    ├── render_supplementary.sh    # Render supplementary files to PDF
     ├── render_figures.sh          # Render all PlantUML diagrams
     └── render_figures_path.sh     # Render with custom PlantUML path
 ```
@@ -100,9 +107,15 @@ Rscript code_generators/generate_r_matrix.R > aedes_matrix_model.R
 ```
 
 **NetLogo IBM:**  
-Open `code_generators/generate_netlogo.nls` directly in NetLogo 6.x.
+Create a new model in NetLogo 6.x, paste the contents of `code_generators/generate_netlogo.nls` into the Code tab, and add `setup` and `go` buttons.
 
-### 3. Explore the UML diagrams
+### 3. Check the diagrams
+
+```bash
+python3 scripts/check_consistency.py
+```
+
+### 4. Explore the UML diagrams
 
 Open any `.puml` file in your PlantUML-enabled editor, or render manually:
 
@@ -119,7 +132,7 @@ java -jar plantuml.jar plantuml/AedesClassDiagram.puml
 | Class diagram | `AedesClassDiagram.puml` | System structure: life stages, environment, control |
 | State machine | `AedesStateMachine.puml` | Life-cycle transitions and diapause logic |
 | Activity diagram | `AedesActivityDiagram.puml` | Daily simulation workflow |
-| Sequence diagram | `AedesSequenceDiagram.puml` | Gonotrophic cycle interactions |
+| Sequence diagram | `AedesSequenceDiagram.puml` | Component interactions within one daily time step |
 | Simplified overview | `SimplifiedOverview.puml` | Entry-level conceptual summary |
 
 ---
@@ -129,10 +142,12 @@ java -jar plantuml.jar plantuml/AedesClassDiagram.puml
 All three generators produce **skeleton code only** — placeholder vital-rate functions are clearly marked with `TODO` comments. They are intended as starting points that users fill in with species- and site-specific parameterisations.
 
 The skeletons implement the same conceptual structure as the UML diagrams:
-- Life stages: Egg → Larva (4 instars) → Pupa → Adult
+- Life stages: Egg → Larva → Pupa → Adult (four instars in Python and NetLogo, one larval stage in R)
 - Environmental drivers: temperature, photoperiod, precipitation
 - Density-dependence: larval carrying capacity
-- Control measures: larvicide, adulticide
+- Control measures: larvicide and adulticide classes in Python only
+
+Coverage of the class diagram is partial; run `python3 scripts/count_skeletons.py` for the counts.
 
 ---
 
@@ -142,9 +157,9 @@ The skeletons implement the same conceptual structure as the UML diagrams:
 |------|---------|
 | `S1_questionnaire.md` | Structured questionnaire used in the expert usability assessment |
 | `S2_uml_lite_guide.md` | Simplified UML notation guide for ecologists without UML background |
-| `S3_assumption_analysis.md` | Full results of the quantitative assumption analysis across three published models |
+| `S3_model_reconstruction.md` | Reconstruction of the *Ae. vexans* model of Lončarić and Hackenberger (2013): explicit statements, open questions, and differences from the reference diagrams |
 | `S4_terminology_mapping.md` | Mapping between ecological terminology and UML element types |
-| `S5_ci_cd_example.md` | Tier 3 demonstration: GitHub Actions workflow for diagram rendering and lexical consistency checking |
+| `S5_ci_cd_example.md` | GitHub Actions workflow for the consistency check and diagram rendering |
 
 ---
 
@@ -152,9 +167,7 @@ The skeletons implement the same conceptual structure as the UML diagrams:
 
 If you use this framework, please cite:
 
-> [Authors]. A Reproducible UML-Based Framework for Conceptual Modeling of *Aedes* Population Dynamics. *Environmental Modelling and Software* (submitted).
-
-Repository archived on Zenodo: DOI `10.5281/zenodo.XXXXXXX` *(to be assigned upon acceptance)*
+> Pečar Ilić, J., Hackenberger, D.K., Djerdj, T., Hackenberger, B.K. A Reproducible UML-Based Framework for Conceptual Modeling of *Aedes* Population Dynamics. Manuscript in preparation.
 
 ---
 

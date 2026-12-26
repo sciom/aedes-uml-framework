@@ -2,78 +2,77 @@
 
 title Aedes Life Cycle State Machine
 
-[*] --> Egg : oviposition
+[*] --> Egg : oviposit(site)
 
 state Egg {
   [*] --> EggActive
-  
-  EggActive : entry / resetDegreeDays()
-  EggActive : do / accumulateDD(temp)
-  
-  EggActive --> EggDiapausing : [photoperiod < criticalPP]
-  EggDiapausing --> EggActive : [photoperiod > criticalPP\nAND temp > breakingTemp]
-  
+
+  EggActive : entry / accumulatedDegreeDays = 0
+  EggActive : do / develop(temp)
+
+  EggActive --> EggDiapausing : [photoperiod < diapausePhotoperiodThreshold\nOR temp < diapauseTempThreshold]
+  EggDiapausing --> EggActive : [photoperiod >= diapausePhotoperiodThreshold\nAND temp >= diapauseTempThreshold]
+
   EggActive --> [*] : mortality
   EggDiapausing --> [*] : mortality
 }
 
-Egg --> Larva : [degreeDays >= hatchThreshold\nAND moisture > minMoisture]
+Egg --> Larva : [accumulatedDegreeDays >= hatchingThreshold\nAND moisture > minMoisture]
 
 state Larva {
   [*] --> L1
-  
-  L1 : entry / instar = 1
-  L1 --> L2 : [degreeDays >= L1_threshold]
-  L1 --> [*] : mortality(temp, density)
-  
-  L2 : entry / instar = 2
-  L2 --> L3 : [degreeDays >= L2_threshold]
-  L2 --> [*] : mortality(temp, density)
-  
-  L3 : entry / instar = 3
-  L3 --> L4 : [degreeDays >= L3_threshold]
-  L3 --> [*] : mortality(temp, density)
-  
-  L4 : entry / instar = 4
-  L4 --> [*] : mortality(temp, density)
+
+  L1 : entry / instarNumber = 1
+  L1 --> L2 : [accumulatedDegreeDays >= instarThresholds(1)]
+  L1 --> [*] : mortality
+
+  L2 : entry / instarNumber = 2
+  L2 --> L3 : [accumulatedDegreeDays >= instarThresholds(2)]
+  L2 --> [*] : mortality
+
+  L3 : entry / instarNumber = 3
+  L3 --> L4 : [accumulatedDegreeDays >= instarThresholds(3)]
+  L3 --> [*] : mortality
+
+  L4 : entry / instarNumber = 4
+  L4 --> [*] : mortality
 }
 
-Larva --> Pupa : [instar == 4\nAND degreeDays >= L4_threshold]
+Larva --> Pupa : [instarNumber == 4\nAND accumulatedDegreeDays >= instarThresholds(4)]
 
 state Pupa {
   [*] --> PupalDevelopment
-  
-  PupalDevelopment : do / accumulateDD(temp)
-  PupalDevelopment --> PupalMature : [degreeDays >= pupalThreshold]
-  
+
+  PupalDevelopment : do / develop(temp)
+  PupalDevelopment --> PupalMature : [accumulatedDegreeDays >= emergenceThreshold]
+
   PupalMature : entry / determineSex()
   PupalMature --> [*] : mortality
   PupalDevelopment --> [*] : mortality
 }
 
-Pupa --> Adult : emerge()\n[mature]
+Pupa --> Adult : emerge()
 
 state Adult {
   [*] --> Teneral
-  
+
   Teneral : entry / age = 0
-  Teneral --> HostSeeking : [sex == FEMALE]
-  Teneral --> MateSeeking : [sex == MALE]
+  Teneral --> HostSeeking : [age >= teneralPeriod\nAND sex == FEMALE]
+  Teneral --> MateSeeking : [age >= teneralPeriod\nAND sex == MALE]
   Teneral --> [*] : mortality
-  
-  MateSeeking : do / seekFemales()
+
+  MateSeeking : do / mate()
   MateSeeking --> [*] : mortality
-  
+
   HostSeeking : do / seekHost()
-  HostSeeking --> Bloodfed : [bloodmealSuccess]
+  HostSeeking --> Bloodfed : bloodFeed()
   HostSeeking --> [*] : mortality
-  
-  Bloodfed : entry / startGonotrophicCycle()
+
+  Bloodfed : entry / gonotrophicCycleDay = 0
   Bloodfed : do / developEggs(temp)
-  Bloodfed --> Gravid : [gonotrophicCycleComplete]
+  Bloodfed --> Gravid : [gonotrophicCycleDay >= gonotrophicCycleLength]
   Bloodfed --> [*] : mortality
-  
-  Gravid : do / seekOvipositionSite()
+
   Gravid --> HostSeeking : oviposit(site)
   Gravid --> [*] : mortality
 }
@@ -85,9 +84,9 @@ note right of Egg
 end note
 
 note right of Larva
-  Density-dependent mortality
-  increases with larval
-  abundance in breeding site
+  Larval mortality depends on
+  temperature and on larval
+  density in the breeding site
 end note
 
 note right of Adult

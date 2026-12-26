@@ -1,0 +1,63 @@
+@startuml Loncaric2013_ClassDiagram
+' Reconstruction of the Ae. vexans model of Loncaric & Hackenberger (2013), doi:10.1016/j.tpb.2012.08.002
+' Notes marked Q1-Q7 are questions that the published description leaves open (Table 4).
+skinparam classAttributeIconSize 0
+hide circle
+title Reconstruction: Aedes vexans matrix model (Lončarić and Hackenberger, 2013)
+
+abstract class Stage {
+  - abundance: float[]
+  - dayClasses: int
+  --
+  + stageDuration(meanTemp: float): float
+  + transitionProbability(timeInStage: int, meanTemp: float): float
+}
+class Egg {
+  - dayClasses = 20
+  --
+  + addOlderEggs(waterLevel: float): void
+}
+class Larva {
+  - dayClasses = 26
+  --
+  + densityFactor(K: float, lambda: float): float
+}
+class Pupa {
+  - dayClasses = 5
+}
+class Nulliparous {
+  - dayClasses = 8
+}
+class GonotrophicCycle {
+  - dayClasses = 8
+  - cycleNumber: 1..5
+  --
+  + fecundity(dayOfYear: int): float
+}
+class Environment {
+  - meanTemp: float
+  - photoperiod: float
+  - waterLevel: float
+}
+class FloodedArea {
+  - K0: float
+  --
+  + carryingCapacity(waterLevel: float): float
+}
+
+Stage <|-- Egg
+Stage <|-- Larva
+Stage <|-- Pupa
+Stage <|-- Nulliparous
+Stage <|-- GonotrophicCycle
+Environment --> Stage : temperature,\nphotoperiod
+Environment --> FloodedArea : water level
+Environment --> Egg : water level
+FloodedArea --> Larva : K(t)
+GonotrophicCycle --> Egg : lays
+
+note bottom of Stage : Q1 no survival or mortality rate is given\nQ2 fate after the last day class is not stated
+note bottom of Larva : Q3 text: larvae only;\nEq. 12: whole population vector
+note bottom of Egg : Q4 older eggs depend on water level,\nnot on the number of eggs laid
+note bottom of GonotrophicCycle : Q6 females only; sex ratio of eggs not stated\nQ7 fecundity as in Cx. pipiens (rain-dependent),\nbut rain is absent from Eq. 12
+@enduml

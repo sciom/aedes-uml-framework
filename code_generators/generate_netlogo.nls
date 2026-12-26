@@ -19,7 +19,7 @@
 ;;; each tick (= 1 day).
 ;;;
 ;;; Usage:
-;;;   Open this file in NetLogo 6.x
+;;;   Paste into the Code tab of a new NetLogo 6.x model and add setup and go buttons
 ;;;   Press Setup, then Go (or step through with Go-once)
 ;;;
 ;;; Author: Aedes UML Framework
@@ -107,6 +107,7 @@ globals [
   param-sex-ratio     ;; proportion female at emergence
   param-latitude      ;; geographic latitude (degrees north)
   param-diapause-L    ;; critical photoperiod for diapause (hours)
+  param-diapause-T    ;; diapause temperature threshold (°C)
 
   ;; --- Baseline daily survival probabilities ---
   param-surv-egg
@@ -164,6 +165,7 @@ to set-default-parameters
   set param-sex-ratio     0.5
   set param-latitude     45.0
   set param-diapause-L   12.0
+  set param-diapause-T    8.0
 
   set param-surv-egg     0.95
   set param-surv-larva   0.90
@@ -256,7 +258,7 @@ end
 to update-environment
   ;; Temperature: sinusoidal approximation
   ;; TODO: Replace with observed time series (read from file with csv extension)
-  set temp-mean  15 + 10 * sin(2 * pi * (current-doy - 91) / 365)
+  set temp-mean  15 + 10 * sin (360 * (current-doy - 91) / 365)  ;; NetLogo angles are in degrees
   set temp-min   temp-mean - 5
   set temp-max   temp-mean + 5
 
@@ -273,12 +275,11 @@ end
 
 to-report calculate-photoperiod [ doy lat ]
   ;; Approximate day length (hours)
-  let lat-rad lat * pi / 180
-  let decl    23.45 * sin(2 * pi * (284 + doy) / 365) * pi / 180
-  let cos-ha  (- tan lat-rad) * tan decl
+  let decl    23.45 * sin (360 * (284 + doy) / 365)  ;; degrees
+  let cos-ha  (- tan lat) * tan decl
   set cos-ha  max (list -1 (min list 1 cos-ha))
   let ha      acos cos-ha
-  report 2 * ha * 180 / pi / 15
+  report 2 * ha / 15
 end
 
 
@@ -296,16 +297,16 @@ to eggs-step
     set degree-days-accum degree-days-accum + dd
 
     ;; Diapause check
-    if photoperiod < param-diapause-L and temp-mean < (param-T-min + 2) [
+    if photoperiod < param-diapause-L or temp-mean < param-diapause-T [
       set in-diapause? true
     ]
-    if photoperiod >= param-diapause-L and temp-mean > (param-T-min + 5) [
+    if photoperiod >= param-diapause-L and temp-mean >= param-diapause-T [
       set in-diapause? false
     ]
 
     ;; Survival
     let s-mod survival-modifier temp-mean
-    let surv  param-surv-egg * s-mod
+    let surv  ifelse-value in-diapause? [ 1 ] [ param-surv-egg * s-mod ]  ;; TODO: diapause mortality
     if random-float 1 > surv [ die ]
 
     ;; Hatching
@@ -558,9 +559,9 @@ end
 ;; Quadratic thermal performance curve returning a modifier in [0,1]
 to-report survival-modifier [ temp ]
   if temp <= param-T-min or temp >= param-T-max [ report 0.0 ]
-  let mod (temp - param-T-min) * (param-T-max - temp) /
+  let modifier (temp - param-T-min) * (param-T-max - temp) /
           ((param-T-opt - param-T-min) * (param-T-max - param-T-opt))
-  report max list 0 mod
+  report max list 0 modifier
 end
 
 ;; Larval density-dependent survival: 1/(1 + L/K)

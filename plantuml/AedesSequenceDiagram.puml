@@ -11,167 +11,129 @@ participant Egg as E
 participant Larva as L
 participant Pupa as P
 participant Adult as A
+participant ControlMeasure as C
 
-== Daily Time Step Initialization ==
+[-> Sim : runDay()
+activate Sim
+
+== Environment and Breeding Site Update ==
 
 Sim -> Env : advanceDay()
 activate Env
-Env -> Env : updateDate()
-Env -> Env : calculatePhotoperiod(latitude)
-
 Env -> Temp : update(currentDate)
-activate Temp
-Temp -> Temp : readDailyValues()
-Temp -> Temp : calculateMean()
-Temp -> Temp : calculateDegreeDays(baseTemp)
-Temp --> Env : dailyTemperature
-deactivate Temp
-
 Env -> Precip : update(currentDate)
-activate Precip
-Precip -> Precip : readDailyAmount()
-Precip -> Precip : updateCumulatives()
-Precip --> Env : dailyPrecipitation
-deactivate Precip
-
-Env --> Sim : environmentUpdated
+Env --> Sim : environment updated
 deactivate Env
 
-== Breeding Site Update ==
-
-Sim -> BS : updateWaterLevel(precipitation)
+Sim -> BS : updateWaterLevel(precip)
 activate BS
-BS -> Precip : getDailyAmount()
-Precip --> BS : amount
-BS -> BS : adjustVolume(amount, evaporation)
-BS -> BS : updateCarryingCapacity()
-BS --> Sim : habitatStatus
+BS -> Precip : getHabitatAvailability()
+Precip --> BS : availability
+BS --> Sim : water level updated
 deactivate BS
+
+opt dailyAmount > floodThreshold OR waterVolume < minVolume
+  Sim -> E : survive(rate)
+  Sim -> L : survive(rate)
+  Sim -> P : survive(rate)
+end
 
 == Egg Stage Processing ==
 
 Sim -> E : processDailyDynamics()
 activate E
-
 E -> Env : getPhotoperiod()
 Env --> E : photoperiod
-
-E -> Temp : getMeanTemperature()
-Temp --> E : meanTemp
-
-alt photoperiod < criticalThreshold
-  E -> E : induceDiapause()
-else photoperiod > criticalThreshold
-  E -> E : terminateDiapause()
+alt photoperiod < diapausePhotoperiodThreshold OR temp < diapauseTempThreshold
+  E -> E : enterDiapause()
+else photoperiod >= diapausePhotoperiodThreshold AND temp >= diapauseTempThreshold
+  E -> E : exitDiapause(temp, photoperiod)
 end
-
-E -> Temp : getDegreeDays(hatchThreshold)
-Temp --> E : accumulatedDD
-
-alt accumulatedDD >= hatchingThreshold
-  E -> L : transferHatchlings(count)
-  L --> E : accepted
+E -> Temp : calculateDegreeDays(baseTemp)
+Temp --> E : degree-days
+E -> E : develop(temp)
+E -> BS : getMoisture()
+BS --> E : moisture
+opt accumulatedDegreeDays >= hatchingThreshold AND moisture > minMoisture
+  E -> E : hatch(temp, photoperiod, moisture)
+  E -> L : addIndividuals(count)
 end
-
-E -> Temp : getMortalityModifier()
-Temp --> E : tempMortality
-E -> E : applyMortality(baseMortality * tempMortality)
-
-E --> Sim : eggDynamicsComplete
+E -> Temp : getMortalityModifier(mortalityRate)
+Temp --> E : modified rate
+E -> E : survive(rate)
+E --> Sim : done
 deactivate E
 
 == Larval Stage Processing ==
 
 Sim -> L : processDailyDynamics()
 activate L
-
-L -> BS : getCurrentDensity()
-BS --> L : totalLarvalDensity
-
-L -> L : calculateDensityDependentMortality(density)
-
-L -> Temp : getDegreeDays(instarThreshold)
-Temp --> L : accumulatedDD
-
-loop for each instar
-  alt accumulatedDD >= instarThreshold
-    L -> L : advanceInstar()
-  end
+L -> BS : getLarvalDensity()
+BS --> L : total density
+L -> L : calculateDensityMortality(totalDensity)
+L -> Temp : calculateDegreeDays(baseTemp)
+Temp --> L : degree-days
+L -> L : develop(temp)
+opt accumulatedDegreeDays >= instarThresholds(instarNumber) AND instarNumber < 4
+  L -> L : moult()
 end
-
-alt instar == 4 AND ready
-  L -> P : transferMatureLarvae(count)
-  P --> L : accepted
+opt instarNumber == 4 AND accumulatedDegreeDays >= instarThresholds(4)
+  L -> L : pupate()
+  L -> P : addIndividuals(count)
 end
-
-L -> Temp : getMortalityModifier()
-Temp --> L : tempMortality
-L -> L : applyMortality(baseMort * tempMort * densityMort)
-
-L --> Sim : larvalDynamicsComplete
+L -> Temp : getMortalityModifier(mortalityRate)
+Temp --> L : modified rate
+L -> L : survive(rate)
+L --> Sim : done
 deactivate L
 
 == Pupal Stage Processing ==
 
 Sim -> P : processDailyDynamics()
 activate P
-
-P -> Temp : getDegreeDays(pupalThreshold)
-Temp --> P : accumulatedDD
-
-alt accumulatedDD >= emergenceThreshold
+P -> Temp : calculateDegreeDays(baseTemp)
+Temp --> P : degree-days
+P -> P : develop(temp)
+opt accumulatedDegreeDays >= emergenceThreshold
   P -> P : determineSex()
-  P -> A : transferEmergingAdults(count, sexRatio)
-  A --> P : accepted
+  P -> P : emerge()
+  P -> A : addIndividuals(count)
 end
-
-P -> Temp : getMortalityModifier()
-Temp --> P : tempMortality
-P -> P : applyMortality(baseMortality * tempMortality)
-
-P --> Sim : pupalDynamicsComplete
+P -> Temp : getMortalityModifier(mortalityRate)
+Temp --> P : modified rate
+P -> P : survive(rate)
+P --> Sim : done
 deactivate P
 
 == Adult Stage Processing ==
 
 Sim -> A : processDailyDynamics()
 activate A
-
-A -> A : ageAllAdults()
-A -> A : processTeneralMaturation()
-
-group Female Reproduction
-  A -> A : identifyHostSeekingFemales()
-  A -> A : processBloodFeeding()
-
-  A -> Temp : getDevelopmentRate()
-  Temp --> A : gonotrophicRate
-  A -> A : advanceGonotrophicCycle(rate)
-
-  alt gravidFemalesPresent
-    A -> BS : getAvailableSites()
-    BS --> A : suitableSites
-    A -> A : calculateFecundity()
-    A -> BS : depositEggs(site, eggCount)
-    BS -> E : addEggs(count)
-    E --> BS : eggsAdded
-    BS --> A : ovipositionComplete
-    A -> A : resetToHostSeeking()
+opt age >= teneralPeriod AND sex == FEMALE
+  A -> A : seekHost()
+  A -> A : bloodFeed()
+  A -> A : developEggs(temp)
+  opt isGravid()
+    A -> A : oviposit(site)
+    A -> BS : addEggs(count)
+    BS -> E : addIndividuals(count)
   end
 end
-
-A -> Temp : getMortalityModifier()
-Temp --> A : tempMortality
-A -> A : applyAgeDependentMortality()
-A -> A : applyMortality(mortality)
-
-A --> Sim : adultDynamicsComplete
+A -> Temp : getMortalityModifier(mortalityRate)
+Temp --> A : modified rate
+A -> A : survive(rate)
+A --> Sim : done
 deactivate A
 
-== Output Recording ==
+== Control Interventions and Output ==
 
-Sim -> Sim : recordStateVariables()
-Sim -> Sim : calculateStatistics()
-Sim -> Sim : writeOutput()
+Sim -> C : isActive(currentDate)
+C --> Sim : active
+opt isActive(currentDate)
+  Sim -> C : apply()
+end
+
+Sim -> Sim : recordState()
+deactivate Sim
 
 @enduml

@@ -7,7 +7,10 @@ abstract class LifeStage {
   - abundance: float
   - developmentRate: float
   - mortalityRate: float
+  - baseTemp: float
   --
+  + processDailyDynamics(): void
+  + addIndividuals(count: int): void
   + develop(temp: float): void
   + survive(rate: float): void
   + getAbundance(): float
@@ -25,6 +28,8 @@ class Egg {
   - minMoisture: float
   - diapauseState: boolean
   - diapausePhotoperiodThreshold: float
+  - diapauseTempThreshold: float
+  - accumulatedDegreeDays: float
   - coldTolerance: float
   --
   + hatch(temp: float, photoperiod: float, moisture: float): float
@@ -47,12 +52,15 @@ class Pupa {
   - emergenceThreshold: float
   - accumulatedDegreeDays: float
   --
+  + determineSex(): Sex
   + emerge(): Adult
   + calculateEmergenceTime(temp: float): float
 }
 
 class Adult {
   - sex: Sex
+  - age: int
+  - teneralPeriod: int
   - gonotrophicCycleDay: int
   - gonotrophicCycleLength: int
   - bloodfedStatus: boolean
@@ -71,6 +79,13 @@ class Adult {
 enum Sex {
   MALE
   FEMALE
+}
+
+class Simulation {
+  - currentDay: int
+  --
+  + runDay(): void
+  + recordState(): void
 }
 
 class Environment {
@@ -109,12 +124,15 @@ class BreedingSite {
   - waterVolume: float
   - moisture: float
   - maxCapacity: float
+  - minVolume: float
+  - floodThreshold: float
   - organicMatter: float
   - coordinates: Coordinates
   --
   + updateWaterLevel(precip: Precipitation): void
   + getMoisture(): float
   + getCarryingCapacity(): float
+  + getLarvalDensity(): float
   + addEggs(count: int): void
   + isEmpty(): boolean
 }
@@ -174,6 +192,11 @@ LifeStage <|-- Adult
 ControlMeasure <|-- Larvicide
 ControlMeasure <|-- Adulticide
 ControlMeasure <|-- SourceReduction
+
+Simulation *-- Environment
+Simulation o-- LifeStage
+Simulation o-- BreedingSite
+Simulation o-- ControlMeasure
 
 Environment *-- Temperature
 Environment *-- Precipitation
